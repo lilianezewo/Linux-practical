@@ -80,8 +80,7 @@ Commands used
 - ps -p "$SLEEP_PID"
 ----------------------------------------
 Issues Encountered
-- Insufficient sudo privileges.
-- While copying text and commands from the assignment document into the Linux terminal, some special characters and symbols were automatically changed or corrupted. For example, quotation marks (' ' or " "), arrows (>), and permission-related symbols were sometimes replaced with different characters due to formatting differences between the source document and the terminal/text editor.
+1- While copying text and commands from the assignment document into the Linux terminal, some special characters and symbols were automatically changed or corrupted. For example, quotation marks (' ' or " "), arrows (>), and permission-related symbols were sometimes replaced with different characters due to formatting differences between the source document and the terminal/text editor.
 
 Impact:
 - Some commands failed when pasted directly.
@@ -99,5 +98,21 @@ Verification:
   cat filename
 - Confirmed expected output and permissions using:
   ls -l 
+
+2- During the GitHub submission process, I was unable to add the documents and shared directories to the repository because some files within those directories had restricted permissions.
+The affected files were( documents/peter-private.txt and shared/qa-report.txt)
+-These files were intentionally configured with restrictive permissions as part of the assignment requirements. As a result, Git returned "Permission denied" errors when attempting to stage them.
+
+Impact:
+-The files could not initially be added to the Git repository.
+-The git add command failed for the protected directories.
+
+Resolution:
+-Modified the file permissions temporarily to allow Git to access and stage the files.
+-Added the required files to the repository and pushed the project to GitHub successfully.
+
+3-  Insufficient sudo privileges.
+Resolution
+- Troubleshoot as the root user.
 ------------------------
 
